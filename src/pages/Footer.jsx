@@ -26,22 +26,28 @@ const Footer = () => {
     { name: 'Privacy Policy', url: '#' }
   ];
 
+  const officeInfo = [
+    { type: 'Corporate Office (HQ)', location: 'Hyderabad' },
+    { type: 'Registered Office', location: 'Chennai' },
+    { type: 'Operational Centers', location: 'Bangalore | Coimbatore | Kochi' }
+  ];
+
   const contactInfo = [
     { 
       type: 'Call Us', 
-      value: '+91 000 000', 
+      value: '+91 7550137390 , +91 9841636960', 
       icon: <Phone className="w-5 h-5 mt-1 text-orange-500 shrink-0" />,
-      url: 'tel:+91000000'
+      url: 'tel:+917550137390'
     },
     { 
       type: 'Mail Us', 
-      value: 'Contact@magnum.com', 
+      value: 'Magnumfoundations.co.in@gmail.com', 
       icon: <Mail className="w-5 h-5 mt-1 text-orange-500 shrink-0" />,
-      url: 'mailto:Contact@magnum.com'
+      url: 'mailto:Magnumfoundations.co.in@gmail.com'
     },
     { 
       type: 'Office Address', 
-      value: '123 Real Estate Avenue, India, new delhi', 
+      value: 'No 5 , lake view street,first lane,\nKasthuribai nagar,Adyar,Chennai-600085', 
       icon: <MapPin className="w-5 h-5 mt-1 text-orange-500 shrink-0" />,
       url: 'https://maps.google.com'
     }
@@ -69,7 +75,7 @@ const Footer = () => {
                       {item.icon}
                       <div>
                         <p className="font-semibold">{item.type}</p>
-                        <a href={item.url} className="text-gray-600 hover:text-orange-500 transition-colors">
+                        <a href={item.url} className="text-gray-600 hover:text-orange-500 transition-colors whitespace-pre-wrap">
                           {item.value}
                         </a>
                       </div>
@@ -95,61 +101,63 @@ const Footer = () => {
               </ScrollAnimation>
             </div>
 
-            {/* Right Section - Links */}
+            {/* Right Section - Office Info */}
             <ScrollAnimation delay={0.5}>
-              <div className="grid grid-cols-2 gap-8">
-                <div>
-                  <h3 className="text-lg font-semibold mb-4">Explore Links</h3>
-                  <ul className="space-y-3 text-gray-600">
-                    {exploreLinks.map((item) => (
-                      <li key={item.name}>
-                        <a 
-                          href={item.url} 
-                          className="hover:text-orange-500 transition-colors block"
-                        >
-                          {item.name}
-                        </a>
-                      </li>
+              <div>
+                <h3 className="text-lg font-semibold mb-4">Office Details</h3>
+                <table className="w-full border border-gray-300">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="border border-gray-300 px-4 py-2 text-left text-sm font-semibold text-gray-700">Office Type</th>
+                      <th className="border border-gray-300 px-4 py-2 text-left text-sm font-semibold text-gray-700">Location</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {officeInfo.map((item, index) => (
+                      <tr key={index} className="hover:bg-gray-50">
+                        <td className="border border-gray-300 px-4 py-2 text-sm font-medium text-gray-800">{item.type}</td>
+                        <td className="border border-gray-300 px-4 py-2 text-sm text-gray-600">{item.location}</td>
+                      </tr>
                     ))}
-                  </ul>
-                </div>
-                
-                <div>
-                  <h3 className="text-lg font-semibold mb-4">Follow Us</h3>
-                  <ul className="space-y-3 text-gray-600">
-                    {socialLinks.map((item) => (
-                      <li key={item.name}>
-                        <a 
-                          href={item.url} 
-                          className="hover:text-orange-500 transition-colors flex items-center"
-                        >
-                          {item.icon}
-                          <span>{item.name}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  </tbody>
+                </table>
               </div>
             </ScrollAnimation>
           </div>
 
           {/* Bottom Section */}
           <ScrollAnimation delay={0.6}>
-            <div className="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center">
-              <p className="text-gray-600 text-sm mb-4 md:mb-0">
-                2025 All Right Reserved by Magnum Foundation.
-              </p>
-              <div className="flex gap-6">
-                {policyLinks.map((item, index) => (
-                  <ScrollAnimation key={item.name} delay={0.6 + (index * 0.1)}>
-                    <a 
-                      href={item.url} 
-                      className="text-gray-600 hover:text-orange-500 text-sm transition-colors"
-                    >
-                      {item.name}
-                    </a>
-                  </ScrollAnimation>
+            <div className="border-t border-gray-200 pt-8">
+              <div className="flex flex-col md:flex-row justify-between items-center mb-6">
+                <p className="text-gray-600 text-sm mb-4 md:mb-0">
+                  2025 All Right Reserved by Magnum Foundation.
+                </p>
+                <div className="flex gap-6">
+                  {policyLinks.map((item, index) => (
+                    <ScrollAnimation key={item.name} delay={0.6 + (index * 0.1)}>
+                      <a 
+                        href={item.url} 
+                        className="text-gray-600 hover:text-orange-500 text-sm transition-colors"
+                      >
+                        {item.name}
+                      </a>
+                    </ScrollAnimation>
+                  ))}
+                </div>
+              </div>
+
+              {/* Follow Us Section */}
+              <div className="flex items-center justify-center gap-8 pt-4">
+                <span className="text-sm font-semibold text-gray-600">Follow Us:</span>
+                {socialLinks.map((item) => (
+                  <a 
+                    key={item.name}
+                    href={item.url} 
+                    className="text-gray-600 hover:text-orange-500 transition-colors flex items-center gap-1"
+                  >
+                    {item.icon}
+                    <span className="text-sm">{item.name}</span>
+                  </a>
                 ))}
               </div>
             </div>

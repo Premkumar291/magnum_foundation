@@ -47,21 +47,30 @@ export default function Home() {
               {/* Main Heading */}
               <ScrollAnimation delay={0.3} resetOnExit={true}>
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 md:mb-6 leading-tight">
-                  Discover your{' '}
-                  <span className="italic text-orange-500">perfect</span> home
+                  The Art of <span className="text-orange-500">Fine</span> Living. Built for Generations
                 </h1>
               </ScrollAnimation>
 
               {/* Description */}
               <ScrollAnimation delay={0.4} resetOnExit={true}>
                 <p className="text-gray-200 text-sm sm:text-base mb-8 md:mb-10 max-w-xl leading-relaxed">
-                  Discover your dream home with exclusive properties, modern designs, and prime locations. Find the perfect place to live and invest today.
+                  creating enduring, generational wealth
+through real estate by securing and developing extraordinary land parcels into
+lasting assetss, and prime locations. Find the perfect place to live and invest today.
                 </p>
               </ScrollAnimation>
 
               {/* CTA Button */}
               <ScrollAnimation delay={0.5} resetOnExit={true}>
-                <button className="px-6 py-3 bg-white cursor-pointer text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors text-sm md:text-base">
+                <button 
+                  onClick={() => {
+                    const projectsSection = document.getElementById('projects');
+                    if (projectsSection) {
+                      projectsSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="px-6 py-3 bg-white cursor-pointer text-black font-semibold rounded-lg hover:bg-gray-100 transition-colors text-sm md:text-base"
+                >
                   Explore Listings
                 </button>
               </ScrollAnimation>
